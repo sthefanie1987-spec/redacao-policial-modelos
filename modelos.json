@@ -213,23 +213,23 @@
       {
        "id": "convivencia",
        "tipo": "escolha",
-       "rotulo": "Convivem ou conviveram?",
+       "rotulo": "Se relacionam ou se relacionaram?",
        "opcoes": [
         {
-         "rotulo": "Convivem",
-         "texto": "QUE CONVIVEM"
+         "rotulo": "Se relacionam",
+         "texto": "QUE SE RELACIONAM"
         },
         {
-         "rotulo": "Conviveram",
-         "texto": "QUE CONVIVERAM"
+         "rotulo": "Se relacionaram",
+         "texto": "QUE SE RELACIONARAM"
         },
         {
-         "rotulo": "Nunca conviveram",
-         "texto": "QUE NUNCA CONVIVERAM, MAS SE RELACIONARAM"
+         "rotulo": "Nunca moraram juntos",
+         "texto": "QUE NUNCA MORARAM JUNTOS, MAS SE RELACIONARAM"
         },
         {
          "rotulo": "Separados de corpos, na mesma residência",
-         "texto": "QUE CONVIVERAM"
+         "texto": "QUE SE RELACIONARAM"
         }
        ],
        "obrigatoria": true
@@ -237,11 +237,11 @@
       {
        "id": "tempo_convivem",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo convivem?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moram juntos.",
+       "rotulo": "Por quanto tempo se relacionam?",
+       "ajuda": "Obs.: considere o tempo total de relacionamento, mesmo que não morem juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Convivem"
+        "opcao": "Se relacionam"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -265,11 +265,11 @@
       {
        "id": "tempo_conviveram",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo conviveram?",
+       "rotulo": "Por quanto tempo se relacionaram?",
        "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -293,7 +293,7 @@
       {
        "id": "tempo_conviveram_mesma_casa",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo conviveram no total?",
+       "rotulo": "Por quanto tempo se relacionaram no total?",
        "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
@@ -324,7 +324,7 @@
        "rotulo": "Mas se relacionaram por quanto tempo?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Nunca conviveram"
+        "opcao": "Nunca moraram juntos"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -351,7 +351,7 @@
        "rotulo": "Há quanto tempo estão separados?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
        },
        "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
@@ -3780,23 +3780,23 @@
       {
        "id": "convivencia",
        "tipo": "escolha",
-       "rotulo": "Convivem ou conviveram?",
+       "rotulo": "Se relacionam ou se relacionaram?",
        "opcoes": [
         {
-         "rotulo": "Convivem",
-         "texto": "QUE CONVIVEM"
+         "rotulo": "Se relacionam",
+         "texto": "QUE SE RELACIONAM"
         },
         {
-         "rotulo": "Conviveram",
-         "texto": "QUE CONVIVERAM"
+         "rotulo": "Se relacionaram",
+         "texto": "QUE SE RELACIONARAM"
         },
         {
-         "rotulo": "Nunca conviveram",
-         "texto": "QUE NUNCA CONVIVERAM, MAS SE RELACIONARAM"
+         "rotulo": "Nunca moraram juntos",
+         "texto": "QUE NUNCA MORARAM JUNTOS, MAS SE RELACIONARAM"
         },
         {
          "rotulo": "Separados de corpos, na mesma residência",
-         "texto": "QUE CONVIVERAM"
+         "texto": "QUE SE RELACIONARAM"
         }
        ],
        "obrigatoria": true
@@ -3804,11 +3804,11 @@
       {
        "id": "tempo_convivem",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo convivem?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moram juntos.",
+       "rotulo": "Por quanto tempo se relacionam?",
+       "ajuda": "Obs.: considere o tempo total de relacionamento, mesmo que não morem juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Convivem"
+        "opcao": "Se relacionam"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -3832,11 +3832,11 @@
       {
        "id": "tempo_conviveram",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo conviveram?",
+       "rotulo": "Por quanto tempo se relacionaram?",
        "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -3860,7 +3860,7 @@
       {
        "id": "tempo_conviveram_mesma_casa",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo conviveram no total?",
+       "rotulo": "Por quanto tempo se relacionaram no total?",
        "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
@@ -3891,7 +3891,7 @@
        "rotulo": "Mas se relacionaram por quanto tempo?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Nunca conviveram"
+        "opcao": "Nunca moraram juntos"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -3918,7 +3918,7 @@
        "rotulo": "Há quanto tempo estão separados?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
        },
        "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
@@ -7355,23 +7355,23 @@
       {
        "id": "convivencia",
        "tipo": "escolha",
-       "rotulo": "Convivem ou conviveram?",
+       "rotulo": "Se relacionam ou se relacionaram?",
        "opcoes": [
         {
-         "rotulo": "Convivem",
-         "texto": "QUE CONVIVEM"
+         "rotulo": "Se relacionam",
+         "texto": "QUE SE RELACIONAM"
         },
         {
-         "rotulo": "Conviveram",
-         "texto": "QUE CONVIVERAM"
+         "rotulo": "Se relacionaram",
+         "texto": "QUE SE RELACIONARAM"
         },
         {
-         "rotulo": "Nunca conviveram",
-         "texto": "QUE NUNCA CONVIVERAM, MAS SE RELACIONARAM"
+         "rotulo": "Nunca moraram juntos",
+         "texto": "QUE NUNCA MORARAM JUNTOS, MAS SE RELACIONARAM"
         },
         {
          "rotulo": "Separados de corpos, na mesma residência",
-         "texto": "QUE CONVIVERAM"
+         "texto": "QUE SE RELACIONARAM"
         }
        ],
        "obrigatoria": true
@@ -7379,11 +7379,11 @@
       {
        "id": "tempo_convivem",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo convivem?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moram juntos.",
+       "rotulo": "Por quanto tempo se relacionam?",
+       "ajuda": "Obs.: considere o tempo total de relacionamento, mesmo que não morem juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Convivem"
+        "opcao": "Se relacionam"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -7407,11 +7407,11 @@
       {
        "id": "tempo_conviveram",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo conviveram?",
+       "rotulo": "Por quanto tempo se relacionaram?",
        "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -7435,7 +7435,7 @@
       {
        "id": "tempo_conviveram_mesma_casa",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo conviveram no total?",
+       "rotulo": "Por quanto tempo se relacionaram no total?",
        "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
@@ -7466,7 +7466,7 @@
        "rotulo": "Mas se relacionaram por quanto tempo?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Nunca conviveram"
+        "opcao": "Nunca moraram juntos"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -7493,7 +7493,7 @@
        "rotulo": "Há quanto tempo estão separados?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
        },
        "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
