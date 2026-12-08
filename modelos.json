@@ -1,6 +1,6 @@
 {
- "versao": "2026.11.64",
- "atualizadoEm": "2026-11-25",
+ "versao": "2026.12.1",
+ "atualizadoEm": "2026-12-08",
  "modelos": [
   {
    "id": "relacao-intima",
@@ -321,7 +321,7 @@
         "pergunta": "convivencia",
         "opcao": "Conviveram"
        },
-       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
        "campos": [
         {
@@ -336,6 +336,12 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
         }
        ]
       },
@@ -1434,6 +1440,23 @@
        "ajuda": "Descreva data, local, horário, motivo e dinâmica completa, usando as palavras da vítima sempre que possível, inclusive xingamentos."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -1452,7 +1475,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -1535,7 +1562,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -3022,6 +3049,23 @@
        "ajuda": "Descreva data, local, horário, motivo e dinâmica completa, usando as palavras da vítima sempre que possível, inclusive xingamentos."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -3040,7 +3084,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -3123,7 +3171,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -3776,7 +3824,7 @@
         "pergunta": "convivencia",
         "opcao": "Conviveram"
        },
-       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
        "campos": [
         {
@@ -3791,6 +3839,12 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
         }
        ]
       },
@@ -4889,6 +4943,23 @@
        "ajuda": "Descreva data, local, horário, motivo e dinâmica completa, usando as palavras da vítima sempre que possível, inclusive xingamentos."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -4907,7 +4978,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -4990,7 +5065,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -6432,6 +6507,23 @@
        "ajuda": "Descreva data, local, horário, motivo e dinâmica completa, usando as palavras da vítima sempre que possível, inclusive xingamentos."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -6450,7 +6542,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -6533,7 +6629,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -7239,7 +7335,7 @@
         "pergunta": "convivencia",
         "opcao": "Conviveram"
        },
-       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
        "campos": [
         {
@@ -7254,6 +7350,12 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
         }
        ]
       },
@@ -8628,6 +8730,23 @@
        }
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -8646,7 +8765,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "registro_lesoes",
@@ -8703,7 +8826,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -9799,6 +9922,23 @@
        "ajuda": "Câmeras no local ajudam a requisitar imagens. Se a vítima souber de quem são, informe."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -9817,7 +9957,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "registro_lesoes",
@@ -9874,7 +10018,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -10339,6 +10483,23 @@
        "obrigatoria": true
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -10357,7 +10518,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -10440,7 +10605,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -10997,6 +11162,23 @@
        "ajuda": "Ex.: fugiu, permaneceu no local, continuou acompanhando a vítima — se aplicável."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -11015,7 +11197,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -11098,7 +11284,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -11377,6 +11563,23 @@
        }
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesao",
        "tipo": "escolha",
        "rotulo": "Apresenta alguma lesão corporal?",
@@ -11396,7 +11599,11 @@
         }
        ],
        "obrigatoria": true,
-       "alerta": "Se houver lesão, encaminhar ao IML."
+       "alerta": "Se houver lesão, encaminhar ao IML.",
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -11479,7 +11686,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -11670,6 +11877,23 @@
        }
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais?",
@@ -11689,7 +11913,11 @@
         }
        ],
        "obrigatoria": true,
-       "alerta": "Se houver lesão, encaminhar ao IML."
+       "alerta": "Se houver lesão, encaminhar ao IML.",
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -11772,7 +12000,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
