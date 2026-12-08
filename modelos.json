@@ -226,6 +226,10 @@
         {
          "rotulo": "Nunca conviveram",
          "texto": "QUE NUNCA CONVIVERAM, MAS SE RELACIONARAM"
+        },
+        {
+         "rotulo": "Separados de corpos, na mesma residência",
+         "texto": "QUE CONVIVERAM"
         }
        ],
        "obrigatoria": true
@@ -287,6 +291,34 @@
        "obrigatoria": true
       },
       {
+       "id": "tempo_conviveram_mesma_casa",
+       "tipo": "texto",
+       "rotulo": "Por quanto tempo conviveram no total?",
+       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
+       },
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 5 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3"
+        }
+       ],
+       "obrigatoria": true
+      },
+      {
        "id": "tempo_relacao",
        "tipo": "texto",
        "rotulo": "Mas se relacionaram por quanto tempo?",
@@ -323,6 +355,38 @@
        },
        "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        }
+       ]
+      },
+      {
+       "id": "separados_corpos",
+       "tipo": "texto",
+       "rotulo": "Há quanto tempo estão separados de corpos (na mesma residência)?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
+       },
+       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
        "campos": [
         {
          "id": "anos",
@@ -3729,6 +3793,10 @@
         {
          "rotulo": "Nunca conviveram",
          "texto": "QUE NUNCA CONVIVERAM, MAS SE RELACIONARAM"
+        },
+        {
+         "rotulo": "Separados de corpos, na mesma residência",
+         "texto": "QUE CONVIVERAM"
         }
        ],
        "obrigatoria": true
@@ -3790,6 +3858,34 @@
        "obrigatoria": true
       },
       {
+       "id": "tempo_conviveram_mesma_casa",
+       "tipo": "texto",
+       "rotulo": "Por quanto tempo conviveram no total?",
+       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
+       },
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 5 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3"
+        }
+       ],
+       "obrigatoria": true
+      },
+      {
        "id": "tempo_relacao",
        "tipo": "texto",
        "rotulo": "Mas se relacionaram por quanto tempo?",
@@ -3826,6 +3922,38 @@
        },
        "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        }
+       ]
+      },
+      {
+       "id": "separados_corpos",
+       "tipo": "texto",
+       "rotulo": "Há quanto tempo estão separados de corpos (na mesma residência)?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
+       },
+       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
        "campos": [
         {
          "id": "anos",
@@ -7240,6 +7368,10 @@
         {
          "rotulo": "Nunca conviveram",
          "texto": "QUE NUNCA CONVIVERAM, MAS SE RELACIONARAM"
+        },
+        {
+         "rotulo": "Separados de corpos, na mesma residência",
+         "texto": "QUE CONVIVERAM"
         }
        ],
        "obrigatoria": true
@@ -7301,6 +7433,34 @@
        "obrigatoria": true
       },
       {
+       "id": "tempo_conviveram_mesma_casa",
+       "tipo": "texto",
+       "rotulo": "Por quanto tempo conviveram no total?",
+       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
+       },
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 5 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3"
+        }
+       ],
+       "obrigatoria": true
+      },
+      {
        "id": "tempo_relacao",
        "tipo": "texto",
        "rotulo": "Mas se relacionaram por quanto tempo?",
@@ -7337,6 +7497,38 @@
        },
        "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        }
+       ]
+      },
+      {
+       "id": "separados_corpos",
+       "tipo": "texto",
+       "rotulo": "Há quanto tempo estão separados de corpos (na mesma residência)?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
+       },
+       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
        "campos": [
         {
          "id": "anos",
