@@ -1,6 +1,6 @@
 {
- "versao": "2026.11.64",
- "atualizadoEm": "2026-11-25",
+ "versao": "2026.12.1",
+ "atualizadoEm": "2026-12-08",
  "modelos": [
   {
    "id": "relacao-intima",
@@ -213,19 +213,23 @@
       {
        "id": "convivencia",
        "tipo": "escolha",
-       "rotulo": "Convivem ou conviveram?",
+       "rotulo": "Se relacionam ou se relacionaram?",
        "opcoes": [
         {
-         "rotulo": "Convivem",
-         "texto": "QUE CONVIVEM"
+         "rotulo": "Se relacionam",
+         "texto": "QUE SE RELACIONAM"
         },
         {
-         "rotulo": "Conviveram",
-         "texto": "QUE CONVIVERAM"
+         "rotulo": "Se relacionaram",
+         "texto": "QUE SE RELACIONARAM"
         },
         {
-         "rotulo": "Nunca conviveram",
-         "texto": "QUE NUNCA CONVIVERAM, MAS SE RELACIONARAM"
+         "rotulo": "Nunca moraram juntos",
+         "texto": "QUE NUNCA MORARAM JUNTOS, MAS SE RELACIONARAM"
+        },
+        {
+         "rotulo": "Separados de corpos, na mesma residência",
+         "texto": "QUE SE RELACIONARAM"
         }
        ],
        "obrigatoria": true
@@ -233,11 +237,11 @@
       {
        "id": "tempo_convivem",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo convivem?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moram juntos.",
+       "rotulo": "Por quanto tempo se relacionam?",
+       "ajuda": "Obs.: considere o tempo total de relacionamento, mesmo que não morem juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Convivem"
+        "opcao": "Se relacionam"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -261,11 +265,39 @@
       {
        "id": "tempo_conviveram",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo conviveram?",
+       "rotulo": "Por quanto tempo se relacionaram?",
        "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
+       },
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 5 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3"
+        }
+       ],
+       "obrigatoria": true
+      },
+      {
+       "id": "tempo_conviveram_mesma_casa",
+       "tipo": "texto",
+       "rotulo": "Por quanto tempo se relacionaram no total?",
+       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -292,7 +324,7 @@
        "rotulo": "Mas se relacionaram por quanto tempo?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Nunca conviveram"
+        "opcao": "Nunca moraram juntos"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -319,9 +351,9 @@
        "rotulo": "Há quanto tempo estão separados?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
        },
-       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
        "campos": [
         {
@@ -336,6 +368,44 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        }
+       ]
+      },
+      {
+       "id": "separados_corpos",
+       "tipo": "texto",
+       "rotulo": "Há quanto tempo estão separados de corpos (na mesma residência)?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
+       },
+       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
         }
        ]
       },
@@ -1434,6 +1504,23 @@
        "ajuda": "Descreva data, local, horário, motivo e dinâmica completa, usando as palavras da vítima sempre que possível, inclusive xingamentos."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -1452,7 +1539,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -1535,7 +1626,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -3022,6 +3113,23 @@
        "ajuda": "Descreva data, local, horário, motivo e dinâmica completa, usando as palavras da vítima sempre que possível, inclusive xingamentos."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -3040,7 +3148,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -3123,7 +3235,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -3668,19 +3780,23 @@
       {
        "id": "convivencia",
        "tipo": "escolha",
-       "rotulo": "Convivem ou conviveram?",
+       "rotulo": "Se relacionam ou se relacionaram?",
        "opcoes": [
         {
-         "rotulo": "Convivem",
-         "texto": "QUE CONVIVEM"
+         "rotulo": "Se relacionam",
+         "texto": "QUE SE RELACIONAM"
         },
         {
-         "rotulo": "Conviveram",
-         "texto": "QUE CONVIVERAM"
+         "rotulo": "Se relacionaram",
+         "texto": "QUE SE RELACIONARAM"
         },
         {
-         "rotulo": "Nunca conviveram",
-         "texto": "QUE NUNCA CONVIVERAM, MAS SE RELACIONARAM"
+         "rotulo": "Nunca moraram juntos",
+         "texto": "QUE NUNCA MORARAM JUNTOS, MAS SE RELACIONARAM"
+        },
+        {
+         "rotulo": "Separados de corpos, na mesma residência",
+         "texto": "QUE SE RELACIONARAM"
         }
        ],
        "obrigatoria": true
@@ -3688,11 +3804,11 @@
       {
        "id": "tempo_convivem",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo convivem?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moram juntos.",
+       "rotulo": "Por quanto tempo se relacionam?",
+       "ajuda": "Obs.: considere o tempo total de relacionamento, mesmo que não morem juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Convivem"
+        "opcao": "Se relacionam"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -3716,11 +3832,39 @@
       {
        "id": "tempo_conviveram",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo conviveram?",
+       "rotulo": "Por quanto tempo se relacionaram?",
        "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
+       },
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 5 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3"
+        }
+       ],
+       "obrigatoria": true
+      },
+      {
+       "id": "tempo_conviveram_mesma_casa",
+       "tipo": "texto",
+       "rotulo": "Por quanto tempo se relacionaram no total?",
+       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -3747,7 +3891,7 @@
        "rotulo": "Mas se relacionaram por quanto tempo?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Nunca conviveram"
+        "opcao": "Nunca moraram juntos"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -3774,9 +3918,9 @@
        "rotulo": "Há quanto tempo estão separados?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
        },
-       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
        "campos": [
         {
@@ -3791,6 +3935,44 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        }
+       ]
+      },
+      {
+       "id": "separados_corpos",
+       "tipo": "texto",
+       "rotulo": "Há quanto tempo estão separados de corpos (na mesma residência)?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
+       },
+       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
         }
        ]
       },
@@ -4889,6 +5071,23 @@
        "ajuda": "Descreva data, local, horário, motivo e dinâmica completa, usando as palavras da vítima sempre que possível, inclusive xingamentos."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -4907,7 +5106,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -4990,7 +5193,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -6432,6 +6635,23 @@
        "ajuda": "Descreva data, local, horário, motivo e dinâmica completa, usando as palavras da vítima sempre que possível, inclusive xingamentos."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -6450,7 +6670,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -6533,7 +6757,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -7131,19 +7355,23 @@
       {
        "id": "convivencia",
        "tipo": "escolha",
-       "rotulo": "Convivem ou conviveram?",
+       "rotulo": "Se relacionam ou se relacionaram?",
        "opcoes": [
         {
-         "rotulo": "Convivem",
-         "texto": "QUE CONVIVEM"
+         "rotulo": "Se relacionam",
+         "texto": "QUE SE RELACIONAM"
         },
         {
-         "rotulo": "Conviveram",
-         "texto": "QUE CONVIVERAM"
+         "rotulo": "Se relacionaram",
+         "texto": "QUE SE RELACIONARAM"
         },
         {
-         "rotulo": "Nunca conviveram",
-         "texto": "QUE NUNCA CONVIVERAM, MAS SE RELACIONARAM"
+         "rotulo": "Nunca moraram juntos",
+         "texto": "QUE NUNCA MORARAM JUNTOS, MAS SE RELACIONARAM"
+        },
+        {
+         "rotulo": "Separados de corpos, na mesma residência",
+         "texto": "QUE SE RELACIONARAM"
         }
        ],
        "obrigatoria": true
@@ -7151,11 +7379,11 @@
       {
        "id": "tempo_convivem",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo convivem?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moram juntos.",
+       "rotulo": "Por quanto tempo se relacionam?",
+       "ajuda": "Obs.: considere o tempo total de relacionamento, mesmo que não morem juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Convivem"
+        "opcao": "Se relacionam"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -7179,11 +7407,39 @@
       {
        "id": "tempo_conviveram",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo conviveram?",
+       "rotulo": "Por quanto tempo se relacionaram?",
        "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
+       },
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 5 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3"
+        }
+       ],
+       "obrigatoria": true
+      },
+      {
+       "id": "tempo_conviveram_mesma_casa",
+       "tipo": "texto",
+       "rotulo": "Por quanto tempo se relacionaram no total?",
+       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -7210,7 +7466,7 @@
        "rotulo": "Mas se relacionaram por quanto tempo?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Nunca conviveram"
+        "opcao": "Nunca moraram juntos"
        },
        "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
@@ -7237,9 +7493,9 @@
        "rotulo": "Há quanto tempo estão separados?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Conviveram"
+        "opcao": "Se relacionaram"
        },
-       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
        "campos": [
         {
@@ -7254,6 +7510,44 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        }
+       ]
+      },
+      {
+       "id": "separados_corpos",
+       "tipo": "texto",
+       "rotulo": "Há quanto tempo estão separados de corpos (na mesma residência)?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Separados de corpos, na mesma residência"
+       },
+       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
         }
        ]
       },
@@ -8628,6 +8922,23 @@
        }
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -8646,7 +8957,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "registro_lesoes",
@@ -8703,7 +9018,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -9799,6 +10114,23 @@
        "ajuda": "Câmeras no local ajudam a requisitar imagens. Se a vítima souber de quem são, informe."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -9817,7 +10149,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "registro_lesoes",
@@ -9874,7 +10210,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -10339,6 +10675,23 @@
        "obrigatoria": true
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -10357,7 +10710,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -10440,7 +10797,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -10997,6 +11354,23 @@
        "ajuda": "Ex.: fugiu, permaneceu no local, continuou acompanhando a vítima — se aplicável."
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais no momento?",
@@ -11015,7 +11389,11 @@
          "texto": "QUE NO MOMENTO NÃO POSSUI LESÕES CORPORAIS"
         }
        ],
-       "obrigatoria": true
+       "obrigatoria": true,
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -11098,7 +11476,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -11377,6 +11755,23 @@
        }
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesao",
        "tipo": "escolha",
        "rotulo": "Apresenta alguma lesão corporal?",
@@ -11396,7 +11791,11 @@
         }
        ],
        "obrigatoria": true,
-       "alerta": "Se houver lesão, encaminhar ao IML."
+       "alerta": "Se houver lesão, encaminhar ao IML.",
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -11479,7 +11878,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
@@ -11670,6 +12069,23 @@
        }
       },
       {
+       "id": "lesao_cabe",
+       "tipo": "escolha",
+       "rotulo": "O crime envolve lesão corporal ou similar? (define se as perguntas de lesão se aplicam)",
+       "opcoes": [
+        {
+         "rotulo": "Sim",
+         "texto": ""
+        },
+        {
+         "rotulo": "Não",
+         "texto": ""
+        }
+       ],
+       "obrigatoria": true,
+       "ajuda": "Marque “Sim” apenas se o fato for lesão corporal ou crime relacionado a agressão física. Se marcar “Não”, as perguntas sobre lesão não aparecem e nada sobre lesão entra no texto."
+      },
+      {
        "id": "lesoes",
        "tipo": "escolha",
        "rotulo": "Possui lesões corporais?",
@@ -11689,7 +12105,11 @@
         }
        ],
        "obrigatoria": true,
-       "alerta": "Se houver lesão, encaminhar ao IML."
+       "alerta": "Se houver lesão, encaminhar ao IML.",
+       "aparece": {
+        "pergunta": "lesao_cabe",
+        "opcao": "Sim"
+       }
       },
       {
        "id": "atendimento_saude",
@@ -11772,7 +12192,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ""
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
         },
         {
          "rotulo": "Sim",
