@@ -1,6 +1,6 @@
 {
- "versao": "2026.12.1",
- "atualizadoEm": "2026-12-08",
+ "versao": "2026.12.3",
+ "atualizadoEm": "2026-12-11",
  "modelos": [
   {
    "id": "relacao-intima",
@@ -47,7 +47,9 @@
         "EX-MARIDO",
         "EX-CONVIVENTE",
         "EX-COMPANHEIRO",
-        "EX-NAMORADO"
+        "EX-NAMORADO",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTÉM)",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTEVE)"
        ],
        "F": [
         "CÔNJUGE",
@@ -59,7 +61,9 @@
         "EX-ESPOSA",
         "EX-CONVIVENTE",
         "EX-COMPANHEIRA",
-        "EX-NAMORADA"
+        "EX-NAMORADA",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTÉM)",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTEVE)"
        ]
       }
      },
@@ -69,7 +73,11 @@
       "obrigatorio": true
      }
     ],
-    "texto": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA REGISTRAR OCORRÊNCIA CONTRA SEU {vinculo}, SR. {investigado}"
+    "texto": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA REGISTRAR OCORRÊNCIA CONTRA SEU {vinculo}, SR. {investigado}",
+    "textoPorVinculo": {
+     "RELACIONAMENTO EXTRACONJUGAL (MANTÉM)": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA REGISTRAR OCORRÊNCIA CONTRA O SR. {investigado}, COM QUEM MANTÉM RELACIONAMENTO EXTRACONJUGAL",
+     "RELACIONAMENTO EXTRACONJUGAL (MANTEVE)": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA REGISTRAR OCORRÊNCIA CONTRA O SR. {investigado}, COM QUEM MANTEVE RELACIONAMENTO EXTRACONJUGAL"
+    }
    },
    "blocos": [
     {
@@ -213,15 +221,15 @@
       {
        "id": "convivencia",
        "tipo": "escolha",
-       "rotulo": "Se relacionam ou se relacionaram?",
+       "rotulo": "Convivem ou conviveram?",
        "opcoes": [
         {
-         "rotulo": "Se relacionam",
-         "texto": "QUE SE RELACIONAM"
+         "rotulo": "Convivem",
+         "texto": "QUE CONVIVEM"
         },
         {
-         "rotulo": "Se relacionaram",
-         "texto": "QUE SE RELACIONARAM"
+         "rotulo": "Conviveram",
+         "texto": "QUE CONVIVERAM"
         },
         {
          "rotulo": "Nunca moraram juntos",
@@ -237,13 +245,12 @@
       {
        "id": "tempo_convivem",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo se relacionam?",
-       "ajuda": "Obs.: considere o tempo total de relacionamento, mesmo que não morem juntos.",
+       "rotulo": "Por quanto tempo convivem?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Se relacionam"
+        "opcao": "Convivem"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -258,6 +265,18 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
@@ -265,13 +284,12 @@
       {
        "id": "tempo_conviveram",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo se relacionaram?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
+       "rotulo": "Por quanto tempo conviveram?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Se relacionaram"
+        "opcao": "Conviveram"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -286,6 +304,18 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
@@ -294,12 +324,11 @@
        "id": "tempo_conviveram_mesma_casa",
        "tipo": "texto",
        "rotulo": "Por quanto tempo se relacionaram no total?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
         "opcao": "Separados de corpos, na mesma residência"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -314,6 +343,18 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
@@ -326,7 +367,7 @@
         "pergunta": "convivencia",
         "opcao": "Nunca moraram juntos"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -341,9 +382,59 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
+      },
+      {
+       "id": "terminou_ha",
+       "tipo": "texto",
+       "rotulo": "O relacionamento terminou há quanto tempo?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Nunca moraram juntos"
+       },
+       "texto": ", TENDO O RELACIONAMENTO TERMINADO HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
+       "textoDuracao": ", TENDO O RELACIONAMENTO TERMINADO HÁ {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
+        }
+       ]
       },
       {
        "id": "separados",
@@ -351,9 +442,9 @@
        "rotulo": "Há quanto tempo estão separados?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Se relacionaram"
+        "opcao": "Conviveram"
        },
-       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
        "campos": [
         {
@@ -374,6 +465,12 @@
          "rotulo": "Semanas (opcional)",
          "longo": false,
          "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ]
       },
@@ -385,7 +482,7 @@
         "pergunta": "convivencia",
         "opcao": "Separados de corpos, na mesma residência"
        },
-       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
        "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
        "campos": [
         {
@@ -406,6 +503,12 @@
          "rotulo": "Semanas (opcional)",
          "longo": false,
          "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ]
       },
@@ -1626,7 +1729,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
@@ -3235,7 +3338,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
@@ -3676,7 +3779,9 @@
         "EX-MARIDO",
         "EX-CONVIVENTE",
         "EX-COMPANHEIRO",
-        "EX-NAMORADO"
+        "EX-NAMORADO",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTÉM)",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTEVE)"
        ],
        "F": [
         "CÔNJUGE",
@@ -3688,12 +3793,18 @@
         "EX-ESPOSA",
         "EX-CONVIVENTE",
         "EX-COMPANHEIRA",
-        "EX-NAMORADA"
+        "EX-NAMORADA",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTÉM)",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTEVE)"
        ]
       }
      }
     ],
-    "texto": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA COMUNICAR O DESCUMPRIMENTO DE MEDIDA PROTETIVA DE URGÊNCIA, REFERENTE AO PROCESSO Nº {processo}, TENDO COMO REQUERIDO O SR. {investigado}, SEU {vinculo}"
+    "texto": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA COMUNICAR O DESCUMPRIMENTO DE MEDIDA PROTETIVA DE URGÊNCIA, REFERENTE AO PROCESSO Nº {processo}, TENDO COMO REQUERIDO O SR. {investigado}, SEU {vinculo}",
+    "textoPorVinculo": {
+     "RELACIONAMENTO EXTRACONJUGAL (MANTÉM)": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA COMUNICAR O DESCUMPRIMENTO DE MEDIDA PROTETIVA DE URGÊNCIA, REFERENTE AO PROCESSO Nº {processo}, TENDO COMO REQUERIDO O SR. {investigado}, COM QUEM MANTÉM RELACIONAMENTO EXTRACONJUGAL",
+     "RELACIONAMENTO EXTRACONJUGAL (MANTEVE)": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA COMUNICAR O DESCUMPRIMENTO DE MEDIDA PROTETIVA DE URGÊNCIA, REFERENTE AO PROCESSO Nº {processo}, TENDO COMO REQUERIDO O SR. {investigado}, COM QUEM MANTEVE RELACIONAMENTO EXTRACONJUGAL"
+    }
    },
    "blocos": [
     {
@@ -3780,15 +3891,15 @@
       {
        "id": "convivencia",
        "tipo": "escolha",
-       "rotulo": "Se relacionam ou se relacionaram?",
+       "rotulo": "Convivem ou conviveram?",
        "opcoes": [
         {
-         "rotulo": "Se relacionam",
-         "texto": "QUE SE RELACIONAM"
+         "rotulo": "Convivem",
+         "texto": "QUE CONVIVEM"
         },
         {
-         "rotulo": "Se relacionaram",
-         "texto": "QUE SE RELACIONARAM"
+         "rotulo": "Conviveram",
+         "texto": "QUE CONVIVERAM"
         },
         {
          "rotulo": "Nunca moraram juntos",
@@ -3804,13 +3915,12 @@
       {
        "id": "tempo_convivem",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo se relacionam?",
-       "ajuda": "Obs.: considere o tempo total de relacionamento, mesmo que não morem juntos.",
+       "rotulo": "Por quanto tempo convivem?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Se relacionam"
+        "opcao": "Convivem"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -3825,6 +3935,18 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
@@ -3832,13 +3954,12 @@
       {
        "id": "tempo_conviveram",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo se relacionaram?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
+       "rotulo": "Por quanto tempo conviveram?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Se relacionaram"
+        "opcao": "Conviveram"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -3853,6 +3974,18 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
@@ -3861,12 +3994,11 @@
        "id": "tempo_conviveram_mesma_casa",
        "tipo": "texto",
        "rotulo": "Por quanto tempo se relacionaram no total?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
         "opcao": "Separados de corpos, na mesma residência"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -3881,6 +4013,18 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
@@ -3893,7 +4037,7 @@
         "pergunta": "convivencia",
         "opcao": "Nunca moraram juntos"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -3908,9 +4052,59 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
+      },
+      {
+       "id": "terminou_ha",
+       "tipo": "texto",
+       "rotulo": "O relacionamento terminou há quanto tempo?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Nunca moraram juntos"
+       },
+       "texto": ", TENDO O RELACIONAMENTO TERMINADO HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
+       "textoDuracao": ", TENDO O RELACIONAMENTO TERMINADO HÁ {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
+        }
+       ]
       },
       {
        "id": "separados",
@@ -3918,9 +4112,9 @@
        "rotulo": "Há quanto tempo estão separados?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Se relacionaram"
+        "opcao": "Conviveram"
        },
-       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
        "campos": [
         {
@@ -3941,6 +4135,12 @@
          "rotulo": "Semanas (opcional)",
          "longo": false,
          "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ]
       },
@@ -3952,7 +4152,7 @@
         "pergunta": "convivencia",
         "opcao": "Separados de corpos, na mesma residência"
        },
-       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
        "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
        "campos": [
         {
@@ -3973,6 +4173,12 @@
          "rotulo": "Semanas (opcional)",
          "longo": false,
          "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ]
       },
@@ -5193,7 +5399,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
@@ -6757,7 +6963,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
@@ -7189,7 +7395,9 @@
         "EX-MARIDO",
         "EX-CONVIVENTE",
         "EX-COMPANHEIRO",
-        "EX-NAMORADO"
+        "EX-NAMORADO",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTÉM)",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTEVE)"
        ],
        "F": [
         "CÔNJUGE",
@@ -7201,7 +7409,9 @@
         "EX-ESPOSA",
         "EX-CONVIVENTE",
         "EX-COMPANHEIRA",
-        "EX-NAMORADA"
+        "EX-NAMORADA",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTÉM)",
+        "RELACIONAMENTO EXTRACONJUGAL (MANTEVE)"
        ]
       }
      },
@@ -7211,7 +7421,11 @@
       "obrigatorio": true
      }
     ],
-    "texto": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA REGISTRAR OCORRÊNCIA CONTRA SEU {vinculo}, SR. {investigado}"
+    "texto": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA REGISTRAR OCORRÊNCIA CONTRA SEU {vinculo}, SR. {investigado}",
+    "textoPorVinculo": {
+     "RELACIONAMENTO EXTRACONJUGAL (MANTÉM)": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA REGISTRAR OCORRÊNCIA CONTRA O SR. {investigado}, COM QUEM MANTÉM RELACIONAMENTO EXTRACONJUGAL",
+     "RELACIONAMENTO EXTRACONJUGAL (MANTEVE)": "QUE A DECLARANTE {vitima} COMPARECE A ESTA DEAM SERRA POR MEIOS PRÓPRIOS PARA REGISTRAR OCORRÊNCIA CONTRA O SR. {investigado}, COM QUEM MANTEVE RELACIONAMENTO EXTRACONJUGAL"
+    }
    },
    "blocos": [
     {
@@ -7355,15 +7569,15 @@
       {
        "id": "convivencia",
        "tipo": "escolha",
-       "rotulo": "Se relacionam ou se relacionaram?",
+       "rotulo": "Convivem ou conviveram?",
        "opcoes": [
         {
-         "rotulo": "Se relacionam",
-         "texto": "QUE SE RELACIONAM"
+         "rotulo": "Convivem",
+         "texto": "QUE CONVIVEM"
         },
         {
-         "rotulo": "Se relacionaram",
-         "texto": "QUE SE RELACIONARAM"
+         "rotulo": "Conviveram",
+         "texto": "QUE CONVIVERAM"
         },
         {
          "rotulo": "Nunca moraram juntos",
@@ -7379,13 +7593,12 @@
       {
        "id": "tempo_convivem",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo se relacionam?",
-       "ajuda": "Obs.: considere o tempo total de relacionamento, mesmo que não morem juntos.",
+       "rotulo": "Por quanto tempo convivem?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Se relacionam"
+        "opcao": "Convivem"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -7400,6 +7613,18 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
@@ -7407,13 +7632,12 @@
       {
        "id": "tempo_conviveram",
        "tipo": "texto",
-       "rotulo": "Por quanto tempo se relacionaram?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
+       "rotulo": "Por quanto tempo conviveram?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Se relacionaram"
+        "opcao": "Conviveram"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -7428,6 +7652,18 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
@@ -7436,12 +7672,11 @@
        "id": "tempo_conviveram_mesma_casa",
        "tipo": "texto",
        "rotulo": "Por quanto tempo se relacionaram no total?",
-       "ajuda": "Obs.: se relaciona ao tempo em que moraram juntos.",
        "aparece": {
         "pergunta": "convivencia",
         "opcao": "Separados de corpos, na mesma residência"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -7456,6 +7691,18 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
@@ -7468,7 +7715,7 @@
         "pergunta": "convivencia",
         "opcao": "Nunca moraram juntos"
        },
-       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)]",
+       "texto": ", POR APROXIMADAMENTE {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", POR APROXIMADAMENTE {tempo}",
        "campos": [
         {
@@ -7483,9 +7730,59 @@
          "rotulo": "Meses (opcional)",
          "longo": false,
          "ph": "Ex.: 3"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 2"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ],
        "obrigatoria": true
+      },
+      {
+       "id": "terminou_ha",
+       "tipo": "texto",
+       "rotulo": "O relacionamento terminou há quanto tempo?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Nunca moraram juntos"
+       },
+       "texto": ", TENDO O RELACIONAMENTO TERMINADO HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
+       "textoDuracao": ", TENDO O RELACIONAMENTO TERMINADO HÁ {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
+        }
+       ]
       },
       {
        "id": "separados",
@@ -7493,9 +7790,9 @@
        "rotulo": "Há quanto tempo estão separados?",
        "aparece": {
         "pergunta": "convivencia",
-        "opcao": "Se relacionaram"
+        "opcao": "Conviveram"
        },
-       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
        "campos": [
         {
@@ -7516,6 +7813,12 @@
          "rotulo": "Semanas (opcional)",
          "longo": false,
          "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ]
       },
@@ -7527,7 +7830,7 @@
         "pergunta": "convivencia",
         "opcao": "Separados de corpos, na mesma residência"
        },
-       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)][ E {dias} DIA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
        "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
        "campos": [
         {
@@ -7548,6 +7851,12 @@
          "rotulo": "Semanas (opcional)",
          "longo": false,
          "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        },
+        {
+         "id": "dias",
+         "rotulo": "Dias (opcional)",
+         "longo": false,
+         "ph": "Ex.: 4"
         }
        ]
       },
@@ -9018,7 +9327,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
@@ -10210,7 +10519,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
@@ -10797,7 +11106,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
@@ -11476,7 +11785,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
@@ -11878,7 +12187,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
@@ -12192,7 +12501,7 @@
        "opcoes": [
         {
          "rotulo": "Não",
-         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO DML"
+         "texto": ", E QUE, DEVIDO A NÃO APRESENTAR LESÃO NEM RELATO DE DOR, DEVIDO À VIOLÊNCIA SOFRIDA, DEIXA DE SER ENCAMINHADA AO IML"
         },
         {
          "rotulo": "Sim",
