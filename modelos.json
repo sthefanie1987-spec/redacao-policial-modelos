@@ -1,6 +1,6 @@
 {
- "versao": "2026.12.1",
- "atualizadoEm": "2026-12-08",
+ "versao": "2026.12.2",
+ "atualizadoEm": "2026-12-11",
  "modelos": [
   {
    "id": "relacao-intima",
@@ -352,6 +352,38 @@
        "aparece": {
         "pergunta": "convivencia",
         "opcao": "Se relacionaram"
+       },
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
+       "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        }
+       ]
+      },
+      {
+       "id": "separados_nunca",
+       "tipo": "texto",
+       "rotulo": "Há quanto tempo estão separados?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Nunca moraram juntos"
        },
        "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
@@ -3945,6 +3977,38 @@
        ]
       },
       {
+       "id": "separados_nunca",
+       "tipo": "texto",
+       "rotulo": "Há quanto tempo estão separados?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Nunca moraram juntos"
+       },
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
+       "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        }
+       ]
+      },
+      {
        "id": "separados_corpos",
        "tipo": "texto",
        "rotulo": "Há quanto tempo estão separados de corpos (na mesma residência)?",
@@ -7494,6 +7558,38 @@
        "aparece": {
         "pergunta": "convivencia",
         "opcao": "Se relacionaram"
+       },
+       "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
+       "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
+       "campos": [
+        {
+         "id": "anos",
+         "rotulo": "Anos",
+         "obrigatorio": true,
+         "longo": false,
+         "ph": "Ex.: 1 (se menos de um ano, 0)"
+        },
+        {
+         "id": "meses",
+         "rotulo": "Meses (opcional)",
+         "longo": false,
+         "ph": "Ex.: 6"
+        },
+        {
+         "id": "semanas",
+         "rotulo": "Semanas (opcional)",
+         "longo": false,
+         "ph": "Ex.: 3 (para separação recente, informe 0 em anos)"
+        }
+       ]
+      },
+      {
+       "id": "separados_nunca",
+       "tipo": "texto",
+       "rotulo": "Há quanto tempo estão separados?",
+       "aparece": {
+        "pergunta": "convivencia",
+        "opcao": "Nunca moraram juntos"
        },
        "texto": ", ENCONTRANDO-SE SEPARADOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
        "textoDuracao": ", ENCONTRANDO-SE SEPARADOS HÁ {tempo}",
