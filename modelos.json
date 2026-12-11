@@ -417,8 +417,8 @@
         "pergunta": "convivencia",
         "opcao": "Separados de corpos, na mesma residência"
        },
-       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
-       "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "texto": ", MAS MANTÊM A MESMA RESIDÊNCIA, ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
+       "textoDuracao": ", MAS MANTÊM A MESMA RESIDÊNCIA, ESTANDO SEPARADOS DE CORPOS HÁ {tempo}",
        "campos": [
         {
          "id": "anos",
@@ -4016,8 +4016,8 @@
         "pergunta": "convivencia",
         "opcao": "Separados de corpos, na mesma residência"
        },
-       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
-       "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "texto": ", MAS MANTÊM A MESMA RESIDÊNCIA, ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
+       "textoDuracao": ", MAS MANTÊM A MESMA RESIDÊNCIA, ESTANDO SEPARADOS DE CORPOS HÁ {tempo}",
        "campos": [
         {
          "id": "anos",
@@ -7623,8 +7623,8 @@
         "pergunta": "convivencia",
         "opcao": "Separados de corpos, na mesma residência"
        },
-       "texto": ", ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)], PORÉM MANTENDO A MESMA RESIDÊNCIA",
-       "textoDuracao": ", ESTANDO SEPARADOS DE CORPOS HÁ {tempo}, PORÉM MANTENDO A MESMA RESIDÊNCIA",
+       "texto": ", MAS MANTÊM A MESMA RESIDÊNCIA, ESTANDO SEPARADOS DE CORPOS HÁ {anos} ANO(S)[ E {meses} MÊS(ES)][ E {semanas} SEMANA(S)]",
+       "textoDuracao": ", MAS MANTÊM A MESMA RESIDÊNCIA, ESTANDO SEPARADOS DE CORPOS HÁ {tempo}",
        "campos": [
         {
          "id": "anos",
